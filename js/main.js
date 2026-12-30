@@ -1,4 +1,4 @@
-// Runs the two scenes on one canvas. The canvas and its controls move to whichever stage is on screen.
+// Runs the seven scenes on one canvas. The canvas and its controls move to whichever stage is on screen.
 import * as THREE from '../vendor/three.module.js'
 import { Film } from './film.js'
 import { shared, clock, LOOP, BED } from './shared.js'
@@ -12,6 +12,11 @@ import { reel } from './reel.js'
 const LINK = window.top === window.self ? '' : 'https://louisenda86.github.io/mejalism-ai2026/'
 const SCENES = [
   { slug: 'link', title: 'ai in 2026', load: () => import('./scene-link.js'), alt: 'A person in red light faces a woman made of blue dots. A red line joins them through a MEJALISM CORP monitor.', text: 'Thirty seconds, twelve months. The monitor gives one line of news for each month while the hologram comes together. Press the monitor to skip a month, press the heart to make it beat, and move over the dots to stir them.' },
+  { slug: 'night', title: 'night shift', load: () => import('./scene-night.js'), alt: 'A person sleeps under a red blanket. Beside the bed a blue hologram in a work jacket goes through 27 glowing sheets.', text: 'One night, from eleven to seven. While the person sleeps, the hologram works through 27 sheets, one for each hour of the longest job in the text below. Press the clock to skip an hour, or press the sheets to hurry the work.' },
+  { slug: 'found', title: 'found', load: () => import('./scene-found.js'), alt: 'Two faces in profile. Between them red and green points settle into a net of triangles.', text: 'The points drift until they sit exactly one unit apart, and a red line joins every such pair. This is the question behind the geometry conjecture that fell in May. Press the net to shake it loose, or push the points aside.' },
+  { slug: 'test', title: 'under test', load: () => import('./scene-test.js'), alt: 'Red lips and a nose, very near. A dotted measuring sheet in front of them shows the score of a benchmark.', text: 'Six tests, five seconds each. The red line runs from the score at the start of 2026 to the best score now, and the blue bead marks the best open weights. Press the sheet for the next test.' },
+  { slug: 'held', title: 'held back', load: () => import('./scene-held.js'), alt: 'Red lips under a net of blue wire. Rings of dots leave the mouth and stop at a red line.', text: 'The mouth tries to speak. Each time a rule lands, the net pulls tight and turns red, then slowly lets go. Press the lips to pull the net yourself, or press the text for the next rule.' },
+  { slug: 'race', title: 'the gap', load: () => import('./scene-race.js'), alt: 'Two eight-sided windows. In one, two dark heads face each other against blue light. In the other, a blue cone and a red cone meet at a point.', text: 'Two heads stand as far apart as the best open and closed models are on the Epoch index. The cones beside them grow with the scores. Press either window to stir it, or press the text to move on.' },
   { slug: 'open', title: 'open weights', load: () => import('./scene-open.js'), alt: 'Two hands hold a glowing sheet of blue dots. Its lower edge comes apart and drifts away.', text: 'The sheet is a model, and each dot is a weight. The threads at its lower edge let go and the weights drift out. Push the sheet with the pointer, or press it to shake more loose.' },
 ]
 const $ = s => document.querySelector(s), root = document.documentElement, ui = $('#ui'), show = $('#show'), stages = SCENES.map(s => $('#' + s.slug))
@@ -41,8 +46,9 @@ async function open(i) {
   $('#title').textContent = s.title; $('#about').textContent = s.text; canvas.setAttribute('aria-label', s.alt + ' Interactive 3D scene.'); document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i)); music(); recorder.moved()
   const wait = active && host !== current && document.fullscreenElement ? new Promise(r => setTimeout(r, 300)) : null
   try {
-    if (!built.has(i)) built.set(i, (async () => { canvas.style.visibility = 'hidden'; const scene = await (await s.load()).build(); return scene })())
-    const scene = await built.get(i); await wait; if (mine !== job) return
+    if (!built.has(i)) built.set(i, (async () => { canvas.style.visibility = 'hidden'; busy = true; $('#hint').hidden = false; $('#hint').textContent = 'Loading'; return (await s.load()).build() })())
+    else if (!built.get(i).done) canvas.style.visibility = 'hidden'
+    const scene = await built.get(i); built.get(i).done = true; await wait; if (mine !== job) return
     active = scene; scene.ready ||= (place(scene), advance(scene, 0), renderer.compileAsync(scene.scene, scene.camera)); await scene.ready; if (mine !== job) return
     turn.set(0, 0); turnTo.set(0, 0); zoom = zoomTo = 1; fade = 0; want = 1; canvas.style.visibility = ''; loaded()
   } catch (e) { console.error(e); built.delete(i); fail('This scene could not load. Reload the page to try again.') }
@@ -160,12 +166,12 @@ $('#share').onclick = async () => { const url = (LINK || location.href.split('#'
 $('#full').onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await stages[host].requestFullscreen() } catch { say('Fullscreen is not available here') } }
 document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; label($('#full'), on ? 'Exit fullscreen' : 'Enter fullscreen'); size(); if (!on && !making) { zoomTo = 1; if (host !== current) { move(current); stages[current].scrollIntoView({ behavior: 'instant' }) } } })
 // While you read between the scenes, the arrows go to the one ahead or the one behind.
-const near = way => { if (inView || document.fullscreenElement) return current + way; const below = $('#open').getBoundingClientRect().top > 0; return way > 0 ? +below : +!below }
+const near = way => { if (inView || document.fullscreenElement) return current + way; const next = stages.findIndex(s => s.getBoundingClientRect().top > 0), ahead = next < 0 ? stages.length : next; return way > 0 ? ahead : ahead - 1 }
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return; const k = e.key.toLowerCase(), on = e.target.closest?.('button, a, input') && e.target, inside = $('#reel').contains(e.target)
   if (inside && k !== 'escape' && k !== 'r' || making && k !== 'r') return
   if (e.target === line && (k === 'arrowleft' || k === 'arrowright')) seek(pos % LOOP + (k === 'arrowright' ? 1 : -1))
-  else if (k === 'arrowright') go(near(1)); else if (k === 'arrowleft') go(near(-1))
+  else if (k === 'arrowright') go(near(1)); else if (k === 'arrowleft') go(near(-1)); else if (SCENES[k - 1]) go(k - 1)
   else if (k === ' ' && !on && inView) setPlaying(!playing); else if (k === 'm') setSound(!sound.on); else if (k === 'h' && inView) hideUI(!root.classList.contains('bare')); else if (k === 'r' && inView) record(); else if (k === 'escape') { closePanels(); if (inside) $('#rec').focus(); if (root.classList.contains('bare')) hideUI(false); return } else return
   wake(); e.preventDefault()
 })
@@ -173,12 +179,13 @@ addEventListener('pointermove', wake, { passive: true }); addEventListener('resi
 document.addEventListener('visibilitychange', () => { if (making) return; if (document.hidden) { stopTake(); sound.ctx?.suspend() } else if (playing) resume() })
 
 // ---- which stage is on screen, and which music belongs to the part you are reading
-const seen = [0, 0], music = () => { const late = $('#open').getBoundingClientRect().top < innerHeight * .6; sound.enter(inView ? SCENES[current].slug : late ? 'open' : 'link', inView) }
+const seen = SCENES.map(() => 0), music = () => { const last = stages.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .6); sound.enter(SCENES[inView ? current : Math.max(0, last)].slug, inView) }
 function settle() {
   if (document.fullscreenElement || making) return
-  const best = seen[1] > seen[0] ? 1 : 0; inView = seen[best] > .02; if (seen[best] > .12 && (best !== host || best !== current)) { move(best); open(best) } if (current >= 0) music()
+  const best = seen.indexOf(Math.max(...seen)); inView = seen[best] > .02 && (best === host || seen[best] > .12); if (seen[best] > .12 && (best !== host || best !== current)) { move(best); open(best) } if (current >= 0) music()
 }
-const watch = new IntersectionObserver(list => { for (const e of list) seen[stages.indexOf(e.target)] = e.intersectionRatio; settle() }, { threshold: [0, .03, .13, .3, .5, .8] })
+// What sits under the bar at the top does not count as seen.
+const watch = new IntersectionObserver(list => { for (const e of list) seen[stages.indexOf(e.target)] = e.intersectionRatio; settle() }, { rootMargin: '-65px 0px 0px', threshold: [0, .03, .13, .3, .5, .8] })
 const sections = new IntersectionObserver(() => { if (current >= 0 && !document.fullscreenElement) music() }, { rootMargin: '-55% 0px -40%' }); document.querySelectorAll('.band').forEach(b => sections.observe(b))
 
 try {
@@ -186,7 +193,7 @@ try {
   await Promise.all([document.fonts.load('40px "Jacquard 24"'), document.fonts.load('500 40px "Hanken Grotesk"')]).catch(() => {})
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); active = null; fail('The graphics stopped. Reload the page to start them again.') })
   move(0); size(); setPlaying(playing); wake(); stages.forEach(s => watch.observe(s)); requestAnimationFrame(frame); sound.preload()
-  // Build the second scene while the first one plays, so it is ready when you get there.
-  setTimeout(() => SCENES.forEach(s => s.load()), 2500)
+  // Fetch the other scenes and their figures while the first one plays. Each is built when you reach it.
+  setTimeout(async () => { for (const s of SCENES) await s.load().catch(() => {}); fetch('models/close-data.json').then(r => r.arrayBuffer()).catch(() => {}) }, 4000)
 } catch (e) { console.error(e); move(0); fail('The moving pictures need WebGL 2, which is off in this browser.') }
 window.mejalism = { get pos() { return pos }, set pos(v) { pos = v; if (sound.sources) sound.cue(v) }, sound, get active() { return active }, get step() { return step }, set step(v) { step = v; size() }, get playing() { return playing }, get current() { return current }, get host() { return host }, get inView() { return inView }, size: () => [canvas.width, canvas.height, size.s], turn, recorder, takes, get making() { return making }, get taking() { return taking } }

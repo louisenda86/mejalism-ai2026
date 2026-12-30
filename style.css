@@ -24,7 +24,7 @@ h1, h2 { font-size: 72px; line-height: .92 } h1 { font-size: 96px; line-height: 
 h3 { font-size: 36px; margin-bottom: 18px }
 .small, small { font-size: 15px; line-height: 1.5; color: var(--soft) }
 
-/* ---- the two pictures */
+/* ---- the seven pictures */
 .stage { position: relative; z-index: 2; width: min(100%, (100dvh - 64px) * 16 / 9); margin-inline: auto }
 .pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #020204 }
 .pic > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover }
@@ -53,7 +53,7 @@ time { font-variant-numeric: tabular-nums; color: #c9d1f5 }
 #browse { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 6px } #browse svg { width: 16px; height: 16px }
 #about, #scenes { position: absolute; bottom: calc(100% + 8px); background: #07080eea; text-shadow: none }
 #about { left: -12px; width: min(380px, 82vw); padding: 14px 16px; white-space: normal; line-height: 1.45 }
-#scenes { right: -44px; padding: 12px; display: flex; gap: 12px }
+#scenes { right: -44px; padding: 12px; display: grid; grid-template-columns: repeat(4, clamp(120px, 11.6vw, 172px)); gap: 12px }
 #rec .dot { fill: var(--red) } #rec[data-state=taking] .dot { animation: beat 1s ease-in-out infinite; transform-origin: center } @keyframes beat { 50% { transform: scale(.55); opacity: .6 } }
 #roll:not(:empty) { margin: 0 2px 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; color: #ff6a62 }
 #reel { position: absolute; z-index: 3; top: calc(clamp(4px, 1.4%, 20px) + 50px); right: clamp(8px, 1.5%, 24px); width: 330px; padding: 14px 20px 12px; background: #07080ef2; text-shadow: none }
@@ -66,7 +66,7 @@ time { font-variant-numeric: tabular-nums; color: #c9d1f5 }
 #reel-bar { height: 6px; position: relative; overflow: hidden; background: radial-gradient(circle, var(--deep) 1.3px, #0000 1.8px) 0 50% / 8px 6px } #reel-bar::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #ff4a44 1.9px, #0000 2.4px) 0 50% / 8px 6px; clip-path: inset(0 calc(100% - var(--part, 0) * 100%) 0 0) }
 .making #view { pointer-events: none } .making .low, .making .top button:not(#rec) { opacity: .3 }
 .pick { text-align: left; opacity: .7; font: 24px/1 var(--pixel) } .pick[aria-current=true] { opacity: 1 }
-.pick img { display: block; width: 210px; height: auto; margin-bottom: 8px }
+.pick img { display: block; width: 100%; height: auto; margin-bottom: 6px }
 #show { position: absolute; right: 16px; bottom: 10px; height: 44px; padding: 0 12px; opacity: 0; transition: opacity .3s } #show:hover, #show:focus-visible, .bare:not(.idle) #show { opacity: .95 }
 .pic > .stamp { inset: auto; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none; color: var(--red); animation: stamp .9s cubic-bezier(.1, .8, .2, 1) forwards }
 @keyframes stamp { from { transform: scale(.15) rotate(-50deg); opacity: 1 } 45% { opacity: .85 } to { transform: scale(1.15) rotate(14deg); opacity: 0 } }
@@ -114,11 +114,16 @@ thead th { padding-right: 28px } tbody th { width: 25%; font-weight: 400 } tbody
 .track .run { position: absolute; top: 9px; height: 6px; background: radial-gradient(circle, var(--red) 1.9px, #0000 2.5px) 0 50% / 9px 6px }
 .track .hit { position: absolute; top: -2px; width: 28px; height: 28px; margin-left: -14px; display: grid; place-items: center } .track .hit.low { top: 26px } .track .hit:hover { z-index: 2 } .track .hit:hover .bead { scale: 1.3 }
 #tip { position: fixed; z-index: 8; pointer-events: none; padding: 8px 12px; background: #0b0d18f2; box-shadow: 0 0 0 1px var(--deep); font-size: 15px; line-height: 1.4; max-width: 260px }
-.notes { padding-bottom: 8px } .narrow { display: none } @media (max-width: 500px) { .narrow { display: block } }
+.notes { padding-bottom: 8px } #agents .notes { margin-top: 80px } .narrow { display: none } @media (max-width: 500px) { .narrow { display: block } }
 .hours { margin: 22px 0 18px } .hours p + .dots { margin: 8px 0 20px }
 .dots { display: flex; flex-wrap: wrap; gap: 5px; --c: var(--blue) } .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--deep); opacity: .85 } .dots .lit { background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 1 } .red.dots { --c: var(--red) }
 .hours .dots { gap: 7px } .hours .dots i { width: 13px; height: 13px }
 .plain { display: grid; gap: 14px } .plain li { padding-left: 24px; position: relative } .plain li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--red) }
+#sent { display: grid; gap: 22px; margin-top: 22px } #sent p { display: flex; justify-content: space-between; align-items: end; margin-bottom: 8px } #sent p b { font: 36px/1 var(--pixel) } #sent .dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 9px 0; justify-items: center } #sent .dots i { width: 10px; height: 10px }
+.care { margin-bottom: 8px } .care .plain { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px var(--gut) }
+#found-list { display: grid; gap: 56px; margin-top: 104px } #found-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline } #found-list h3 { font-size: 72px; margin: 0; color: #ff6a62; text-shadow: 0 0 1px currentColor, 0 0 26px #ff2b2b80 }
+#held-list { margin-top: 104px } #held-list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 6fr); gap: 0 32px; padding: 22px 0 26px; background: radial-gradient(circle, var(--deep) 1px, #0000 1.5px) 0 0 / 8px 4px repeat-x } #held-list b { font-size: 19px } #held-list span { color: var(--soft) } #held-list .dots { gap: 8px; margin: 8px 0 12px } #held-list .dots i { width: 11px; height: 11px }
+#distance #gap { height: 400px; margin-top: 88px }
 #gap { width: 100%; height: 330px; overflow: visible; font-size: 15px }
 #future header { margin-bottom: 112px } .mid { margin-top: 88px } .last { margin: 104px 0 12px } .lede { color: var(--soft) }
 #models { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px var(--gut); margin: 40px 0 112px }
@@ -141,6 +146,7 @@ footer { display: grid; justify-items: center; gap: 20px; padding: 16px 16px 72p
   .tools { margin: 64px 0 24px; row-gap: 14px } .axis { display: none } #timeline { position: relative } #timeline > .axis { display: block; left: 5px }
   #timeline > li { grid-template-columns: minmax(0, 1fr); padding: 0 0 36px 32px; gap: 18px } .month { position: relative; left: -36px; top: 0; translate: 0; justify-self: start; padding: 6px 12px 10px 0 } .event, .event.r { grid-column: 1 } .event::before, .event.r::before { left: -24px; right: auto; width: 16px }
   table, tbody { display: block; margin: 48px 0 72px } tbody { margin: 0 } thead { display: none } tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 14px; padding: 24px 0; background: radial-gradient(circle, var(--deep) 1px, #0000 1.5px) 0 0 / 8px 4px repeat-x } tbody td, tbody th, tbody .num, tbody .plot { width: auto; padding: 0; background: none } tbody th, tbody .plot { grid-column: 1 / -1 } .num::before { content: attr(data-l); display: block; font-size: 15px; line-height: 1.3; color: var(--soft); margin-bottom: 6px }
+  #agents .notes { margin-top: 48px } .care .plain { grid-template-columns: 1fr } #found-list { gap: 40px; margin-top: 56px } #found-list li { grid-template-columns: 1fr; gap: 10px } #found-list h3 { font-size: 48px } #held-list { margin-top: 56px } #held-list li { grid-template-columns: 1fr; gap: 4px } #distance #gap { margin-top: 48px }
   .mid { margin-top: 56px } #models { margin-bottom: 80px } #future header { margin-bottom: 64px } .fork { height: 40px; margin-top: 40px } .roads { row-gap: 64px } .roads h3 { text-align: left }
 }
 /* Narrow screens: the picture keeps its 16:9 and the controls sit above and below it. */
@@ -149,7 +155,7 @@ footer { display: grid; justify-items: center; gap: 20px; padding: 16px 16px 72p
   .top { top: 2px; flex-wrap: wrap; justify-content: flex-end } .top .brand { padding: 6px 0 2px } .top .brand svg { height: 32px }
   .top > * { order: 3 } .top .brand { order: 0 } #hint, #feedback, #roll { order: 1; margin: 0 8px 0 0 !important } #feedback { flex: 0 1 auto; min-width: 0; max-width: 46%; white-space: normal; text-align: right; line-height: 1.15 } .top::before { content: ""; order: 2; flex: 0 0 100% }
   .low { bottom: 4px; flex-wrap: wrap; gap: 0 } .right { flex: none } .picker { display: none } #line { flex: 1 0 100%; order: 3; margin-right: 8px } #about { bottom: auto; top: 100%; z-index: 3 } #title { font-size: 30px }
-  #reel { top: 94px; left: 8px; right: 8px; width: auto } #show { bottom: 50px } #bar { padding-inline: 16px } #bar .brand { display: none } .links { width: 100%; justify-content: space-between }
+  #reel { top: 94px; left: 8px; right: 8px; width: auto } #show { bottom: 50px } #bar { padding-inline: 16px } #bar .brand { display: none } .links { width: 100%; padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), #0000) }
   #watch, #links { grid-template-columns: 1fr; columns: 1 }
   .figures div { grid-template-columns: 1fr; gap: 4px }
 }

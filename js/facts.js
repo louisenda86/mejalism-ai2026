@@ -1,6 +1,6 @@
-// Everything the page says about 2026. `read` is how the fact was checked when the page was built (29 December 2026):
+// Everything the page says about 2026. `read` is how the fact was checked when the page was built (29 and 30 December 2026):
 // 'page' means the source page itself was opened; 'extract' means only a search engine's extract of that page was seen.
-export const BUILT = '29 December 2026'
+export const BUILT = '30 December 2026'
 // One line a month for the monitor: the 30 second loop is the year.
 export const MONTHS = [
   ['January', 'Agents move onto the desktop'], ['February', 'Agents start to work in teams'], ['March', 'ARC-AGI-3 opens. Best score: 0.5%'], ['April', 'A model finds thousands of flaws and is kept locked away'],
@@ -9,6 +9,11 @@ export const MONTHS = [
 ]
 // Six lines for the second scene, five seconds each.
 export const AHEAD = [['4 months', 'behind the best closed models'], ['78%', 'of OpenRouter tokens ran on open weights'], ['3 of 8', 'leading open models use a plain licence'], ['Mid 2027', 'a laptop model could match Fable 5'], ['The brake', 'limits on open models above a set level'], ['The lattice', 'compute, licences and law decide it']]
+// The lines shown in the other scenes, five seconds each. Every one of them is also in the text, with its source.
+export const NIGHT = [['12 January', 'Claude takes on many-step work at your desktop'], ['5 February', 'Agents begin to work side by side in teams'], ['5.3 hours', 'was the longest job a model could do half the time in January'], ['27 hours', 'is the longest for public models by November'], ['79%', 'of November tokens on OpenRouter came from agents'], ['Half the time', 'jobs that long still fail. Check the work in the morning']]
+export const FINDS = [['7 April', 'A model finds thousands of serious software flaws'], ['20 May', 'A model disproves Paul Erdős’s unit distance conjecture'], ['42%', 'of the problems in one mathematics test turn out to have errors'], ['98%', 'is the best score on its hardest level after the repair'], ['5 December', 'Models help find weaknesses in some internet cryptography'], ['Still safe', 'The newer post-quantum standards hold']]
+export const RULES = [['20 March', 'The White House proposes one national framework. It is not binding'], ['7 April', 'Claude Mythos Preview goes to security partners only'], ['19 days', 'Export controls take Claude Fable 5 offline'], ['27 July', 'The EU moves its high-risk rules back to December 2027'], ['Two weeks', 'Z.ai holds back the weights of GLM-5.3 for safety'], ['October', 'A draft in China would license exports of the largest models']]
+export const RACE = [['January', '155 for the best closed model, 146 for the best open one'], ['9 points', 'apart on the Epoch index as the year begins'], ['4 months', 'is how far open weights trailed on average'], ['4 November', 'Kimi K3.1 Pro lifts open weights to 161'], ['21 December', 'GPT-Ada takes closed models to 177'], ['16 points', 'apart as the year ends']]
 
 const A = 'https://www.anthropic.com/'
 // [month 1-12, day label, tags, text, source name, url, read]
@@ -88,6 +93,27 @@ export const USE = [
 // Pages used in the text itself.
 export const MORE = [
   ['METR', 'Time horizon 1.1, January', 'https://metr.org/blog/2026-01-29-time-horizon-1-1/'],
+  ['Topfive', 'METR’s 40 hour estimate and its range', 'https://topfive.ai/2026/11/21/metr-time-horizon-40-hours-gpt-6-astra-opus-5-5/'],
   ['Epoch AI', 'Gap between open and closed models', 'https://epoch.ai/data-insights/open-closed-eci-gap'],
   ['Epoch AI', 'GPT-Ada on the capabilities index', 'https://epoch.ai/models/gpt-ada'],
+]
+
+// ---- chapters that go with the scenes
+// Share of tokens sent by agents on OpenRouter, in percent.
+export const SENT = [['November 2025', 19], ['November 2026', 79]]
+// [figure, text, source, url, read]
+export const FOUND = [
+  ['7 April', 'Claude Mythos Preview finds thousands of serious software flaws. Anthropic shares the model only with security partners.', 'Anthropic', A + 'glasswing', 'page'],
+  ['20 May', 'OpenAI says an internal model has disproved the unit distance conjecture. Paul Erdős asked how many pairs among a set of points can sit exactly one unit apart. The net in the scene above plays with the same question.', 'OpenAI', 'https://openai.com/index/model-disproves-discrete-geometry-conjecture/', 'extract'],
+  ['12 June', 'FrontierMath, one of the hardest mathematics tests for AI, turns out to have errors in 42% of its problems. Epoch AI corrects the test and issues it again.', 'Epoch AI', 'https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2', 'extract'],
+  ['5 December', 'Anthropic and OpenAI say unreleased models helped find weaknesses in some of the cryptography that protects the internet. The newer post-quantum standards hold.', 'Anthropic', A + 'news/joint-statement-cryptography', 'page'],
+]
+// [what, who, text, days, source, url, read]
+export const HELD = [
+  ['Claude Fable 5', 'US export controls', 'Offline for 19 days. Back on 1 July.', 19, 'Anthropic', 'https://anthropic.com/news/redeploying-fable-5', 'page'],
+  ['The weights of GLM-5.3', 'Z.ai', 'Held for two weeks over safety. Released on 28 August.', 14, 'The New Stack', 'https://thenewstack.io/zai-glm-weights-license/', 'extract'],
+  ['Claude Mythos Preview', 'Anthropic', 'Security partners only, since 7 April.', 0, 'Anthropic', A + 'glasswing', 'page'],
+  ['Rules for high-risk AI', 'European Union', 'Moved back to 2 December 2027.', 0, 'EUR-Lex', 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng', 'extract'],
+  ['One national framework', 'White House', 'Proposed on 20 March. It is not binding.', 0, 'White House', 'https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf', 'extract'],
+  ['Exports of models above 2 trillion parameters', 'China', 'A draft from October asks for a licence. No final rule was found.', 0, 'ChinaTalk', 'https://www.chinatalk.media/p/mofcoms-new-ai-rules', 'extract'],
 ]

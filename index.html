@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>MEJALISM CORP 2026</title>
-<meta name="claude:search" content="An interactive website that sums up AI in 2026. Two 16:9 three.js scenes loop for 30 seconds each with lofi music: a person and a blue hologram joined by a red line at a MEJALISM CORP monitor, and two hands pulling a glowing lattice apart. Below them a timeline of the year, benchmark charts, and the future of open-weight models. The viewer drags, clicks, uses arrow keys, filters the timeline, and records each scene as a 1080p or 4K MP4. Black film grain, blue dots, one red line, blackletter pixel type.">
+<meta name="claude:search" content="An interactive website that sums up AI in 2026. Seven 16:9 three.js scenes loop for 30 seconds each with lofi music: a person and a blue hologram at a MEJALISM CORP monitor, a hologram that works while someone sleeps, two profiles with a net of points, red lips behind a measuring sheet, lips under a wire net, two eight-sided windows, and two hands pulling a glowing lattice apart. Each opens a chapter: the year, agents, finds, benchmarks, rules, the gap, and the future of open-weight models. The viewer drags, clicks, uses arrow keys, filters the timeline, and records each scene as a 1080p or 4K MP4. Black film grain, blue dots, one red line, blackletter pixel type.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050508">
-<meta name="description" content="AI in 2026 in two moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
+<meta name="description" content="AI in 2026 in seven moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
 <link rel="canonical" href="https://louisenda86.github.io/mejalism-ai2026/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MEJALISM CORP 2026">
-<meta property="og:description" content="AI in 2026 in two moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
+<meta property="og:description" content="AI in 2026 in seven moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
 <meta property="og:url" content="https://louisenda86.github.io/mejalism-ai2026/">
 <meta property="og:image" content="https://louisenda86.github.io/mejalism-ai2026/img/link.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
 <nav id="bar" aria-label="Page">
   <a class="brand" href="#link" aria-label="MEJALISM CORP, back to the top"></a>
-  <div class="links"><a href="#year">The year</a><a href="#benchmarks">Benchmarks</a><a href="#future">Open weights</a><a href="#sources">Sources</a></div>
+  <div class="links"><a href="#year">The year</a><a href="#agents">Agents</a><a href="#finds">Finds</a><a href="#benchmarks">Tests</a><a href="#rules">Rules</a><a href="#distance">The gap</a><a href="#future">Open weights</a><a href="#sources">Sources</a></div>
 </nav>
 
 <section id="year" class="band">
@@ -51,6 +51,51 @@
   <ol id="timeline" aria-label="Timeline of 2026"></ol>
 </section>
 
+<section id="night" class="stage" aria-label="Scene two: night shift">
+  <div class="pic"><img src="img/night.jpg" width="1280" height="720" loading="lazy" alt="A person sleeps under a red blanket. Beside the bed a blue hologram in a work jacket goes through 27 glowing sheets."></div>
+</section>
+
+<section id="agents" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <h2>agents took on the long jobs</h2>
+    <div><p>In January Anthropic previewed Cowork, which lets Claude do many-step work on your desktop. In February Claude Opus 4.6 brought teams of agents that work side by side.</p>
+    <p>By November agents sent most of the tokens on OpenRouter, a marketplace where developers buy access to models.</p></div>
+  </header>
+  <div class="pair notes">
+    <i class="axis"></i>
+    <div>
+      <h3>tasks got longer</h3>
+      <p>METR measures how long a task takes a skilled person, then finds the length a model finishes half the time. One dot is one hour.</p>
+      <div class="hours"><p><b>5.3 hours</b> Claude Opus 4.5, January</p><div id="h-was" class="dots" role="img" aria-label="5.3 dots"></div><p><b>27 hours</b> the longest for public models, November</p><div id="h-now" class="dots red" role="img" aria-label="27 dots"></div></div>
+      <p class="small">The test changed in between, so treat the jump as a direction and not a ratio. METR puts the doubling time near 3.6 months, with a range of 2.1 to 4.9.</p>
+      <p class="small">The 27 hours come from the tasks METR can check. Reports put GPT-6 Astra near 40 hours on all the tasks together, with a range from 13 to 2,645 hours.</p>
+    </div>
+    <div>
+      <h3>most tokens come from agents</h3>
+      <p>One dot is two percent of the tokens sent through OpenRouter.</p>
+      <div id="sent"></div>
+    </div>
+  </div>
+</section>
+
+<section id="found" class="stage" aria-label="Scene three: found">
+  <div class="pic"><img src="img/found.jpg" width="1280" height="720" loading="lazy" alt="Two faces in profile. Between them red and green points settle into a net of triangles."></div>
+</section>
+
+<section id="finds" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <h2>models found what people had missed</h2>
+    <div><p>In four cases this year, something people had trusted turned out to be wrong: working software, a conjecture in geometry, a mathematics test, and part of the cryptography that protects the internet.</p></div>
+  </header>
+  <ol id="found-list"></ol>
+</section>
+
+<section id="test" class="stage" aria-label="Scene four: under test">
+  <div class="pic"><img src="img/test.jpg" width="1280" height="720" loading="lazy" alt="Red lips and a nose, very near. A dotted measuring sheet in front of them shows the score of a benchmark."></div>
+</section>
+
 <section id="benchmarks" class="band">
   <header class="pair">
     <i class="axis"></i>
@@ -60,27 +105,46 @@
   </header>
   <table id="chart"><caption class="sr">Benchmark scores in percent at the start of 2026, now, and for the best open-weight model</caption>
     <thead><tr><th scope="col">Test</th><th scope="col" class="plot"><span class="scale"><span>0%</span><span>50%</span><span>100%</span></span></th><th scope="col"><i class="bead was"></i>Start of 2026</th><th scope="col"><i class="bead now"></i>Best now</th><th scope="col"><i class="bead open"></i>Best open weight</th></tr></thead><tbody></tbody></table>
-  <div class="pair notes">
-    <i class="axis"></i>
-    <div>
-      <h3>tasks got longer</h3>
-      <p>METR measures how long a task takes a skilled person, then finds the length a model finishes half the time. One dot is one hour.</p>
-      <div class="hours"><p><b>5.3 hours</b> Claude Opus 4.5, January</p><div id="h-was" class="dots" role="img" aria-label="5.3 dots"></div><p><b>27 hours</b> the longest for public models, November</p><div id="h-now" class="dots red" role="img" aria-label="27 dots"></div></div>
-      <p class="small">The test changed in between, so treat the jump as a direction and not a ratio. METR puts the doubling time near 3.6 months, with a range of 2.1 to 4.9.</p>
-    </div>
-    <div>
-      <h3>read scores with care</h3>
+  <div class="care">
+    <h3>read scores with care</h3>
       <ul class="plain">
         <li>OpenAI stopped using SWE-bench Verified, the main coding test of 2025, because answers had leaked and tasks were flawed.</li>
         <li>FrontierMath was reissued in June after errors turned up in 42% of its problems. Only version 2 scores are shown here.</li>
         <li>Two tests in the chart did not exist in January, so they have no starting score.</li>
         <li>A high score on a test is not the same as reliable work. METR’s figure is for tasks finished half the time.</li>
       </ul>
-    </div>
   </div>
 </section>
 
-<section id="open" class="stage" aria-label="Scene two: open weights">
+<section id="held" class="stage" aria-label="Scene five: held back">
+  <div class="pic"><img src="img/held.jpg" width="1280" height="720" loading="lazy" alt="Red lips under a net of blue wire. Rings of dots leave the mouth and stop at a red line."></div>
+</section>
+
+<section id="rules" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <h2>models had to wait, and so did the rules</h2>
+    <div><p>Governments began to decide who may use a model, and when. So did the companies that made them.</p>
+    <p>One dot is one day off the air.</p></div>
+  </header>
+  <ul id="held-list"></ul>
+</section>
+
+<section id="race" class="stage" aria-label="Scene six: the gap">
+  <div class="pic"><img src="img/race.jpg" width="1280" height="720" loading="lazy" alt="Two eight-sided windows. In one, two dark heads face each other against blue light. In the other, a blue cone and a red cone meet at a point."></div>
+</section>
+
+<section id="distance" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <h2>close behind, until december</h2>
+    <div><p>Epoch AI’s index joins many tests into one score. On average, open models trailed by about four months, or 8 points. Then GPT-Ada came out on 21 December, and the lead is now 16 points.</p>
+    <p class="small narrow">January: GPT-5.2 Pro at 155 and DeepSeek V3.2 at 146. Now: GPT-Ada at 177 and Kimi K3.1 Pro at 161.</p></div>
+  </header>
+  <svg id="gap" role="img" aria-label="Epoch Capabilities Index. Best closed model: 155 in January, 177 in December. Best open-weight model: 146 in January, 161 in December."></svg>
+</section>
+
+<section id="open" class="stage" aria-label="Scene seven: open weights">
   <div class="pic"><img src="img/open.jpg" width="1280" height="720" loading="lazy" alt="Two hands hold a sheet of glowing blue dots between them. Its lower edge comes apart and the dots drift away."></div>
 </section>
 
@@ -92,15 +156,6 @@
     <div><p>An open-weight model is one you can download and run yourself. In 2026 they became the most used kind on OpenRouter. They also got better at hacking, and limits on them came under discussion in the US and China.</p>
     <p>Next year decides which of two roads they take.</p></div>
   </header>
-
-  <div class="pair">
-    <div>
-      <h3>close behind, until december</h3>
-      <p>Epoch AI’s index joins many tests into one score. On average, open models trailed by about four months, or 8 points. Then GPT-Ada came out on 21 December, and the lead is now 16 points.</p>
-      <p class="small narrow">January: GPT-5.2 Pro at 155 and DeepSeek V3.2 at 146. Now: GPT-Ada at 177 and Kimi K3.1 Pro at 161.</p>
-    </div>
-    <svg id="gap" role="img" aria-label="Epoch Capabilities Index. Best closed model: 155 in January, 177 in December. Best open-weight model: 146 in January, 161 in December."></svg>
-  </div>
 
   <div class="pair mid">
     <h3>eight models lead, three with a plain licence</h3>
@@ -131,13 +186,13 @@
 <section id="sources" class="band">
   <header class="pair">
     <h2>sources and method</h2>
-    <div><p>Checked on 29 December 2026. A filled mark means the source’s own page was opened and read. An open mark means that page could not be opened while this site was made, and only a search engine’s extract of it was seen. Check those before you quote them.</p>
+    <div><p>Checked on 29 and 30 December 2026. A filled mark means the source’s own page was opened and read. An open mark means that page could not be opened while this site was made, and only a search engine’s extract of it was seen. Check those before you quote them.</p>
     <p>The 16 point lead and the 3 of 8 licence count were worked out for this page from the figures shown.</p></div>
   </header>
   <ul id="links"></ul>
   <div class="pair credits">
     <div><h3>credits</h3><p>Music: <a href="https://pixabay.com/music/beats-lofi-study-112191/">Lofi Study</a> and <a href="https://pixabay.com/music/beats-good-night-lofi-cozy-chill-music-160166/">Good Night</a> by FASSounds, from Pixabay, slowed down. Sound effects from Pixabay. Figures shaped from the MakeHuman base mesh (CC0). Drawn with <a href="https://threejs.org/">three.js</a>. Videos written with <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>. Set in Jacquard 24 and Hanken Grotesk.</p></div>
-    <div><h3>keys</h3><p><kbd>←</kbd> <kbd>→</kbd> move between the two scenes. <kbd>Space</kbd> pauses, <kbd>M</kbd> turns the sound on or off, <kbd>H</kbd> hides the controls, <kbd>R</kbd> records a video in 1080p or 4K. Drag a scene to look around it, and double-click to look straight again.</p></div>
+    <div><h3>keys</h3><p><kbd>←</kbd> <kbd>→</kbd> move between the seven scenes, and <kbd>1</kbd> to <kbd>7</kbd> go straight to one. <kbd>Space</kbd> pauses, <kbd>M</kbd> turns the sound on or off, <kbd>H</kbd> hides the controls, <kbd>R</kbd> records a video in 1080p or 4K. Drag a scene to look around it, and double-click to look straight again.</p></div>
   </div>
 </section>
 </main>
@@ -146,7 +201,7 @@
 
 <!-- One set of controls and one canvas. They move to whichever scene is on screen. -->
 <div id="ui" hidden>
-  <p id="keys" class="sr">Drag to look around. Left and right arrows change scene, Space pauses, M turns sound on or off, R records a video, H hides the controls.</p>
+  <p id="keys" class="sr">Drag to look around. Left and right arrows change scene, 1 to 7 go straight to one, Space pauses, M turns sound on or off, R records a video, H hides the controls.</p>
   <div class="top">
     <div class="brand"></div>
     <span id="feedback" role="status"></span><span id="hint">Click for sound</span>

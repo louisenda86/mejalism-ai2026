@@ -3,11 +3,11 @@
 import * as THREE from '../vendor/three.module.js'
 import { shared } from './shared.js'
 import { noiseTexture } from './film.js'
-const noise = { value: noiseTexture() }
+export const noise = { value: noiseTexture() }
 export const lamps = { red: { value: new THREE.Vector3(0, .5, 0) }, blue: { value: new THREE.Vector3(0, 3, -2) }, redPower: { value: 1 }, bluePower: { value: 1 }, key: { value: new THREE.Vector3(-.3, .8, .5) } }
-const COMMON = `uniform float time, kick, heart, aspect, tall, wind; uniform vec2 pointer; uniform vec4 touches[8];`
-const base = () => ({ time: shared.time, kick: shared.kick, heart: shared.heart, aspect: shared.aspect, tall: shared.tall, px: shared.px, thin: shared.thin, wind: shared.wind, pointer: shared.pointer, touches: shared.touches })
-const col = c => ({ value: new THREE.Color(c) })
+export const COMMON = `uniform float time, kick, heart, aspect, tall, wind; uniform vec2 pointer; uniform vec4 touches[8];`
+export const base = () => ({ time: shared.time, kick: shared.kick, heart: shared.heart, aspect: shared.aspect, tall: shared.tall, px: shared.px, thin: shared.thin, wind: shared.wind, pointer: shared.pointer, touches: shared.touches })
+export const col = c => ({ value: new THREE.Color(c) })
 
 // ---- Ink
 const TONES = `uniform sampler2D noise; uniform vec3 red, blue, key; uniform float redPower, bluePower; uniform vec3 deep, shade, mid, light, hot;
@@ -41,12 +41,14 @@ export const hairInk = (tone = '#2a0f0a') => new THREE.ShaderMaterial({ side: TH
       c += vec3(.42, .60, 1.) * smoothstep(.94, 1.0, spec(B, V, 14.) + (id - .75) * .16) * bluePower * .30 * smoothstep(1., .7, vS.x); gl_FragColor = vec4(c, 1.); }` })
 
 // ---- Light
+// Light is added to the picture. With `over` it also covers what is behind it, so blue stays blue on red skin.
+const cover = m => { m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.fragmentShader = m.fragmentShader.replace(/, 1\.\); }$/, ', clamp(vA, 0., .9) * COVER); }').replace('void main', `\n#define COVER ${m.over}\nvoid main`) }
 // Dots. `order` decides when a dot arrives while the hologram resolves; `size` in thousandths of the picture height.
 const DOT = `vec2 ndc(vec4 c){ return c.xy / c.w; }
   // Push dots away from the pointer and ring outward from each touch.
   vec4 stir(vec4 c, float r, float power){ vec2 s = ndc(c), d = (s - pointer) * vec2(aspect, 1.); float l = length(d), a = exp(-l * l * 26.) * power; vec2 o = d / (l + .02) * a * .11 + vec2(-d.y, d.x) * a * .35 * sin(time * 2.0944 + r * 6.28);
     for (int i = 0; i < 8; i++) { vec4 q = touches[i]; if (q.z > 2.4) continue; vec2 e = (s - q.xy) * vec2(aspect, 1.); float m = length(e), ring = exp(-pow((m - q.z * .95) * 8., 2.)) * exp(-q.z * 1.7) * q.w; o += e / (m + .02) * ring * .10 * (.4 + r); } c.xy += o / vec2(aspect, 1.) * c.w; return c; }`
-export function dots(P, { N, size = 3, sizes, order, tint = '#4a72ff', core = '#dfe8ff', gain = 1, tints, move = '', extra = {}, head = '', stirred = 1, twinkle = .35 } = {}) {
+export function dots(P, { N, size = 3, sizes, order, tint = '#4a72ff', core = '#dfe8ff', gain = 1, tints, move = '', extra = {}, head = '', stirred = 1, twinkle = .35, over = false } = {}) {
   const g = new THREE.BufferGeometry(), n = P.length / 3; g.setAttribute('position', new THREE.BufferAttribute(P instanceof Float32Array ? P : new Float32Array(P), 3))
   g.setAttribute('normal', new THREE.BufferAttribute(N ? Float32Array.from(N) : new Float32Array(n * 3), 3)); const seed = new Float32Array(n * 2); for (let i = 0; i < n; i++) { seed[i * 2] = order ? order[i] : ((i * 7919) % 9973) / 9973; seed[i * 2 + 1] = ((i * 104729 + 31) % 9967) / 9967 } g.setAttribute('seed', new THREE.BufferAttribute(seed, 2)); g.setAttribute('scale', new THREE.BufferAttribute(sizes || new Float32Array(n).fill(1), 1)); g.setAttribute('hue', new THREE.BufferAttribute(tints || new Float32Array(n), 1))
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...base(), size: { value: size }, gain: { value: gain }, reveal: { value: 1 }, burst: { value: 0 }, stirred: { value: stirred }, twinkle: { value: twinkle }, tint: col(tint), core: col(core), ...extra },
@@ -58,21 +60,21 @@ export function dots(P, { N, size = 3, sizes, order, tint = '#4a72ff', core = '#
         a *= 1. - twinkle * (.5 + .5 * sin(time * (2.0944 + floor(seed.y * 4.) * 1.0472) + seed.x * 50.)); vA = a * gain * (1. + kick * .25); if (hue > .5) vC = hue > 1.5 ? vec3(.10, 1., .16) : vec3(1., .07, .08);
         gl_PointSize = max(1.6 * max(1., tall / 1080.), size * s * tall / 1000. * 9. / c.w); if (vA < .01) gl_Position = vec4(9.); }`,
     fragmentShader: `uniform vec3 core; varying float vA; varying vec3 vC; void main(){ float r = length(gl_PointCoord - .5) * 2.; if (r > 1.) discard; float i = smoothstep(.62, .18, r); gl_FragColor = vec4((mix(vC, core, i * .55 * step(vC.r, .9)) * i * 1.5 + vC * pow(1. - r, 2.) * .55) * vA, 1.); }` })
-  const o = new THREE.Points(g, m); o.frustumCulled = false; o.set = (k, v) => { m.uniforms[k].value = v }; return o
+  if (over) { m.over = 'i'; cover(m) } const o = new THREE.Points(g, m); o.frustumCulled = false; o.set = (k, v) => { m.uniforms[k].value = v }; return o
 }
 // WebGL draws every line one pixel wide, so in a 4K picture a wire would be half as thick as in a 1080p one.
 // There each wire is drawn four times at half strength, a pixel apart, which makes it two pixels wide.
 const twins = [], CORNERS = [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]]
 export function setDetail(w, h) { const big = h > 1080; shared.tall.value = h; shared.px.value.set(big ? 2 / w : 0, big ? 2 / h : 0); shared.thin.value = big ? .5 : 1; for (const t of twins) t.visible = big }
 // Wires. Pass pairs of points; `beads` makes them read as rows of dots, as in the prints.
-export function wires(P, { tint = '#3c62ff', gain = .5, beads = 0, N, move = '', extra = {}, head = '', stirred = 1, glow, along } = {}) {
+export function wires(P, { tint = '#3c62ff', gain = .5, beads = 0, N, move = '', extra = {}, head = '', stirred = 1, glow, along, over = false } = {}) {
   const g = new THREE.BufferGeometry(), n = P.length / 3; g.setAttribute('position', new THREE.BufferAttribute(P instanceof Float32Array ? P : new Float32Array(P), 3)); g.setAttribute('normal', new THREE.BufferAttribute(N ? Float32Array.from(N) : new Float32Array(n * 3), 3)); g.setAttribute('glow', new THREE.BufferAttribute(glow ? new Float32Array(glow) : new Float32Array(n).fill(1), 1))
   const L = along || new Float32Array(n); if (!along) for (let i = 0; i < n; i += 2) { const d = Math.hypot(P[i * 3] - P[i * 3 + 3], P[i * 3 + 1] - P[i * 3 + 4], P[i * 3 + 2] - P[i * 3 + 5]); L[i + 1] = d } g.setAttribute('along', new THREE.BufferAttribute(L, 1))
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...base(), gain: { value: gain }, beads: { value: beads }, reveal: { value: 1 }, burst: { value: 0 }, stirred: { value: stirred }, tint: col(tint), nudge: { value: CORNERS[0] }, ...extra },
     vertexShader: `${COMMON} ${head} uniform vec2 px, nudge; uniform float gain, reveal, burst, stirred, thin; attribute float glow, along; varying float vA, vL; ${DOT} void main(){ vec3 p = position + normal * .006; float a = glow; ${move} vec4 w = modelMatrix * vec4(p, 1.), c = projectionMatrix * viewMatrix * w; gl_Position = stir(c, .5, stirred); gl_Position.xy += nudge * px * gl_Position.w; if (dot(normal, normal) > .1) { float f = dot(normalize(mat3(modelMatrix) * normal), normalize(cameraPosition - w.xyz)); a *= smoothstep(-.05, .15, f) * (.45 + 1.2 * pow(1. - abs(f), 2.)); } vA = a * gain * reveal * (1. - burst) * thin; vL = along; }`,
     fragmentShader: `uniform vec3 tint; uniform float beads; varying float vA, vL; void main(){ float b = beads > 0. ? .35 + 1.3 * smoothstep(.62, .95, .5 + .5 * cos(vL * beads)) : 1.; gl_FragColor = vec4(tint * vA * b, 1.); }` })
-  const o = new THREE.LineSegments(g, m); o.frustumCulled = false
-  for (const c of CORNERS.slice(1)) { const like = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: m.vertexShader, fragmentShader: m.fragmentShader }); like.uniforms = { ...m.uniforms, nudge: { value: c } }; const t = new THREE.LineSegments(g, like); t.frustumCulled = false; t.visible = shared.thin.value < 1; twins.push(t); o.add(t) }
+  if (over) { m.over = '1.'; cover(m) } const o = new THREE.LineSegments(g, m); o.frustumCulled = false
+  for (const c of CORNERS.slice(1)) { const like = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: m.vertexShader, fragmentShader: m.fragmentShader }); if (over) { like.blending = m.blending; like.blendSrc = m.blendSrc; like.blendDst = m.blendDst } like.uniforms = { ...m.uniforms, nudge: { value: c } }; const t = new THREE.LineSegments(g, like); t.frustumCulled = false; t.visible = shared.thin.value < 1; twins.push(t); o.add(t) }
   o.set = (k, v) => { m.uniforms[k].value = v }; return o
 }
 // The body of a hologram: hides what is behind it and glows only at the edge.

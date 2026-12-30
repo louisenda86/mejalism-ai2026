@@ -1,5 +1,5 @@
 // Two slowed lofi beds locked to the picture, a little tape hiss, and one-shot sounds.
-import { BED } from './score.js'
+import { BED, TRACK } from './shared.js'
 const PAD = .25, BEDS = { link: 'pulse', open: 'open-bed' }, SHOTS = ['bell', 'chime', 'breeze', 'open', 'key'], LEVEL = .95, BED_LEVEL = .92
 // The desk: beds and hiss through one filter, one-shots beside them, a limiter at the end. The same for the page and for a video.
 function desk(c) {
@@ -29,12 +29,12 @@ export class Sound {
   // Where in the bed the ear is now.
   time() { return this.sources && this.ctx.state === 'running' ? ((this.ctx.currentTime - this.origin - Math.min(.25, this.ctx.outputLatency || this.ctx.baseLatency || 0)) % BED + BED) % BED : null }
   // The music changes hands between scenes and moves into the next room while you read.
-  enter(scene, near, slope = .6) { this.scene = scene; this.near = near; if (!this.ctx) return; const now = this.ctx.currentTime; for (const [n, g] of Object.entries(this.beds)) g.gain.setTargetAtTime(n === scene ? (near ? BED_LEVEL : .62) : 0, now, slope); this.wall.frequency.setTargetAtTime(near ? 12000 : 1500, now, slope) }
+  enter(scene, near, slope = .6) { this.scene = scene; this.near = near; if (!this.ctx) return; const now = this.ctx.currentTime, song = TRACK[scene]; for (const [n, g] of Object.entries(this.beds)) g.gain.setTargetAtTime(n === song ? (near ? BED_LEVEL : .62) : 0, now, slope); this.wall.frequency.setTargetAtTime(near ? 12000 : 1500, now, slope) }
   hit(name, gain = 1, rate = 1, pan = 0) { if (!this.on || this.ctx?.state !== 'running') return; if (name === 'thump') thump(this.ctx, this.fx, this.ctx.currentTime, gain); else if (this.buffers[name]) shot(this.ctx, this.buffers[name], this.fx, this.ctx.currentTime, gain, rate, pan) }
   // The same mix worked out ahead of time for a video. `hits` holds [seconds, name, gain, rate, pan].
   async render({ scene, from, seconds, hits = [], edge = .012 }) {
     const c = new OfflineAudioContext(2, Math.round(seconds * 48000), 48000); await this.decode(c); const d = desk(c), g = d.out.gain
-    g.setValueAtTime(0, 0); g.linearRampToValueAtTime(LEVEL, edge); g.setValueAtTime(LEVEL, seconds - edge); g.linearRampToValueAtTime(0, seconds); d.beds[scene].gain.value = BED_LEVEL; bed(c, this.buffers[BEDS[scene]], d.beds[scene], 0, from)
+    g.setValueAtTime(0, 0); g.linearRampToValueAtTime(LEVEL, edge); g.setValueAtTime(LEVEL, seconds - edge); g.linearRampToValueAtTime(0, seconds); const song = TRACK[scene]; d.beds[song].gain.value = BED_LEVEL; bed(c, this.buffers[BEDS[song]], d.beds[song], 0, from)
     for (const [t, name, gain = 1, rate = 1, pan = 0] of hits) if (t < seconds) { if (name === 'thump') thump(c, d.fx, t, gain); else if (this.buffers[name]) shot(c, this.buffers[name], d.fx, t, gain, rate, pan) }
     return c.startRendering()
   }
