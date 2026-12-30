@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEJALISM CORP 2026</title>
+<meta name="claude:search" content="An interactive website that sums up AI in 2026. Two 16:9 three.js scenes loop for 30 seconds each with lofi music: a person and a blue hologram joined by a red line at a MEJALISM CORP monitor, and two hands pulling a glowing lattice apart. Below them a timeline of the year, benchmark charts, and the future of open-weight models. The viewer drags, clicks, uses arrow keys, filters the timeline, and records each scene as a 1080p or 4K MP4. Black film grain, blue dots, one red line, blackletter pixel type.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050508">
+<meta name="description" content="AI in 2026 in two moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
+<link rel="canonical" href="https://louisenda86.github.io/mejalism-ai2026/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MEJALISM CORP 2026">
+<meta property="og:description" content="AI in 2026 in two moving 3D scenes, with a timeline of the year, benchmarks, and the future of open-weight models.">
+<meta property="og:url" content="https://louisenda86.github.io/mejalism-ai2026/">
+<meta property="og:image" content="https://louisenda86.github.io/mejalism-ai2026/img/link.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/jacquard-24.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#year">Skip to the text</a>
+
+<main>
+<section id="link" class="stage" aria-label="Scene one: AI in 2026">
+  <div class="pic"><img src="img/link.jpg" width="1280" height="720" alt="A dark-haired person in red light faces a woman made of blue dots. A red dotted line joins them through a monitor that reads MEJALISM CORP."></div>
+</section>
+
+<nav id="bar" aria-label="Page">
+  <a class="brand" href="#link" aria-label="MEJALISM CORP, back to the top"></a>
+  <div class="links"><a href="#year">The year</a><a href="#benchmarks">Benchmarks</a><a href="#future">Open weights</a><a href="#sources">Sources</a></div>
+</nav>
+
+<section id="year" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <div><h1>in 2026 ai went from answering to doing</h1>
+    <p class="sum">Three things changed. Agents took on long jobs by themselves. Models found things people had missed, from thousands of software flaws to a disproof in geometry. And governments began to decide who may use them.</p></div>
+    <dl class="figures">
+      <div><dt>79%</dt><dd>of the tokens on OpenRouter came from agents in November, up from 19% a year before.</dd></div>
+      <div><dt>27 hours</dt><dd>of skilled human work is the longest task METR expects public models to finish half the time.</dd></div>
+      <div><dt>19 days</dt><dd>is how long US export controls kept Claude Fable 5 offline.</dd></div>
+      <div><dt>4 months</dt><dd>is how far the best open weights have trailed the best closed models, on average.</dd></div>
+    </dl>
+  </header>
+  <div class="tools">
+    <i class="axis"></i>
+    <div id="tags" role="group" aria-label="Show in the timeline"></div>
+    <p class="key"><span><i class="mark full"></i>read on the source’s own page</span><span><i class="mark"></i>seen only in a search extract</span></p>
+  </div>
+  <ol id="timeline" aria-label="Timeline of 2026"></ol>
+</section>
+
+<section id="benchmarks" class="band">
+  <header class="pair">
+    <i class="axis"></i>
+    <h2>the hardest tests fell within the year</h2>
+    <div><p>Each row is one test, run one way by one independent group, so its scores can be compared. Scores that companies gave themselves are left out.</p>
+    <p>Open weights sit close behind on command line work and science questions. On ARC-AGI-3 and the newest exam they are far behind.</p></div>
+  </header>
+  <table id="chart"><caption class="sr">Benchmark scores in percent at the start of 2026, now, and for the best open-weight model</caption>
+    <thead><tr><th scope="col">Test</th><th scope="col" class="plot"><span class="scale"><span>0%</span><span>50%</span><span>100%</span></span></th><th scope="col"><i class="bead was"></i>Start of 2026</th><th scope="col"><i class="bead now"></i>Best now</th><th scope="col"><i class="bead open"></i>Best open weight</th></tr></thead><tbody></tbody></table>
+  <div class="pair notes">
+    <i class="axis"></i>
+    <div>
+      <h3>tasks got longer</h3>
+      <p>METR measures how long a task takes a skilled person, then finds the length a model finishes half the time. One dot is one hour.</p>
+      <div class="hours"><p><b>5.3 hours</b> Claude Opus 4.5, January</p><div id="h-was" class="dots" role="img" aria-label="5.3 dots"></div><p><b>27 hours</b> the longest for public models, November</p><div id="h-now" class="dots red" role="img" aria-label="27 dots"></div></div>
+      <p class="small">The test changed in between, so treat the jump as a direction and not a ratio. METR puts the doubling time near 3.6 months, with a range of 2.1 to 4.9.</p>
+    </div>
+    <div>
+      <h3>read scores with care</h3>
+      <ul class="plain">
+        <li>OpenAI stopped using SWE-bench Verified, the main coding test of 2025, because answers had leaked and tasks were flawed.</li>
+        <li>FrontierMath was reissued in June after errors turned up in 42% of its problems. Only version 2 scores are shown here.</li>
+        <li>Two tests in the chart did not exist in January, so they have no starting score.</li>
+        <li>A high score on a test is not the same as reliable work. METR’s figure is for tasks finished half the time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="open" class="stage" aria-label="Scene two: open weights">
+  <div class="pic"><img src="img/open.jpg" width="1280" height="720" loading="lazy" alt="Two hands hold a sheet of glowing blue dots between them. Its lower edge comes apart and the dots drift away."></div>
+</section>
+
+<section id="future" class="band">
+  <div class="upto">
+  <i class="axis"></i>
+  <header class="pair">
+    <h2>the future of open weights</h2>
+    <div><p>An open-weight model is one you can download and run yourself. In 2026 they became the most used kind on OpenRouter. They also got better at hacking, and limits on them came under discussion in the US and China.</p>
+    <p>Next year decides which of two roads they take.</p></div>
+  </header>
+
+  <div class="pair">
+    <div>
+      <h3>close behind, until december</h3>
+      <p>Epoch AI’s index joins many tests into one score. On average, open models trailed by about four months, or 8 points. Then GPT-Ada came out on 21 December, and the lead is now 16 points.</p>
+      <p class="small narrow">January: GPT-5.2 Pro at 155 and DeepSeek V3.2 at 146. Now: GPT-Ada at 177 and Kimi K3.1 Pro at 161.</p>
+    </div>
+    <svg id="gap" role="img" aria-label="Epoch Capabilities Index. Best closed model: 155 in January, 177 in December. Best open-weight model: 146 in January, 161 in December."></svg>
+  </div>
+
+  <div class="pair mid">
+    <h3>eight models lead, three with a plain licence</h3>
+    <p class="lede">One dot is 20 billion weights. Bright dots are the share that works on any one token. A plain licence, such as MIT or Apache 2.0, has no limits on who may use the model or how large they are.</p>
+  </div>
+  <ul id="models"></ul>
+
+  <div class="pair">
+    <div>
+      <h3>used a lot, paid for little</h3>
+      <p>On OpenRouter an open model costs about a quarter as much per token. Seven labs based in China supply 83% of the open tokens there. Large US companies still buy closed models.</p>
+      <p class="small">OpenRouter is one marketplace that developers favour, so it leans towards open models.</p>
+    </div>
+    <div id="use"></div>
+  </div>
+
+  </div>
+  <div class="fork" data-fork></div>
+  <div class="pair roads">
+    <div class="blue"><h3>the lattice opens</h3><div id="opening"></div></div>
+    <div class="red"><h3>the brake comes on</h3><div id="braking"></div></div>
+  </div>
+
+  <h3 class="last">dates to watch in 2027</h3>
+  <ol id="watch"></ol>
+</section>
+
+<section id="sources" class="band">
+  <header class="pair">
+    <h2>sources and method</h2>
+    <div><p>Checked on 29 December 2026. A filled mark means the source’s own page was opened and read. An open mark means that page could not be opened while this site was made, and only a search engine’s extract of it was seen. Check those before you quote them.</p>
+    <p>The 16 point lead and the 3 of 8 licence count were worked out for this page from the figures shown.</p></div>
+  </header>
+  <ul id="links"></ul>
+  <div class="pair credits">
+    <div><h3>credits</h3><p>Music: <a href="https://pixabay.com/music/beats-lofi-study-112191/">Lofi Study</a> and <a href="https://pixabay.com/music/beats-good-night-lofi-cozy-chill-music-160166/">Good Night</a> by FASSounds, from Pixabay, slowed down. Sound effects from Pixabay. Figures shaped from the MakeHuman base mesh (CC0). Drawn with <a href="https://threejs.org/">three.js</a>. Videos written with <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>. Set in Jacquard 24 and Hanken Grotesk.</p></div>
+    <div><h3>keys</h3><p><kbd>←</kbd> <kbd>→</kbd> move between the two scenes. <kbd>Space</kbd> pauses, <kbd>M</kbd> turns the sound on or off, <kbd>H</kbd> hides the controls, <kbd>R</kbd> records a video in 1080p or 4K. Drag a scene to look around it, and double-click to look straight again.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><a href="#link" aria-label="Back to the top" id="end"></a><p>MEJALISM CORP is a made-up company. The news is real.</p></footer>
+
+<!-- One set of controls and one canvas. They move to whichever scene is on screen. -->
+<div id="ui" hidden>
+  <p id="keys" class="sr">Drag to look around. Left and right arrows change scene, Space pauses, M turns sound on or off, R records a video, H hides the controls.</p>
+  <div class="top">
+    <div class="brand"></div>
+    <span id="feedback" role="status"></span><span id="hint">Click for sound</span>
+    <button id="sound" aria-label="Turn sound on (M)" title="Turn sound on (M)" aria-pressed="false" aria-keyshortcuts="M"></button>
+    <button id="play" aria-label="Pause (Space)" title="Pause (Space)" data-on="true"></button>
+    <span id="roll"></span><button id="rec" aria-label="Record a video (R)" title="Record a video (R)" aria-expanded="false" aria-controls="reel" aria-keyshortcuts="R"></button>
+    <button id="share" aria-label="Copy link" title="Copy link"></button>
+    <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"></button>
+    <button id="hide" aria-label="Hide controls (H)" title="Hide controls (H)" aria-keyshortcuts="H"></button>
+  </div>
+  <div id="reel" role="group" aria-labelledby="reel-name" hidden>
+    <b id="reel-name">record</b>
+    <div class="row" role="radiogroup" aria-label="Film"><span>Film</span><label><input type="radio" name="what" value="loop" checked><i>The loop</i></label><label><input type="radio" name="what" value="take"><i>My take</i></label></div>
+    <div class="row" role="radiogroup" aria-label="Size"><span>Size</span><label><input type="radio" name="size" value="1080" checked><i>1080p</i></label><label><input type="radio" name="size" value="2160"><i>4K</i></label></div>
+    <div class="row" role="radiogroup" aria-label="Frames a second"><span>Frames</span><label><input type="radio" name="fps" value="30" checked><i>30</i></label><label><input type="radio" name="fps" value="60"><i>60</i></label></div>
+    <div class="row" role="radiogroup" aria-label="Sound"><span>Sound</span><label><input type="radio" name="sound" value="on" checked><i>On</i></label><label><input type="radio" name="sound" value="off"><i>Off</i></label></div>
+    <p id="reel-note"></p>
+    <div id="reel-bar" role="progressbar" aria-label="Video" aria-valuemin="0" aria-valuemax="100" hidden></div>
+    <div class="acts"><button id="reel-main">Make the video</button><button id="reel-second" hidden></button></div>
+  </div>
+  <div class="low">
+    <div class="caption"><span id="title"></span><button id="info" aria-label="About this scene" title="About this scene" aria-expanded="false" aria-controls="about"></button><time>00:00 / 00:30</time><p id="about" hidden></p></div>
+    <div id="line" role="slider" tabindex="0" aria-label="Position in the loop" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i class="rail"></i><i class="knob"></i></div>
+    <div class="right">
+      <button id="prev" class="step" aria-label="Previous scene (←)" title="Previous scene (←)"></button>
+      <div class="picker"><button id="browse" aria-expanded="false" aria-controls="scenes">Scenes</button><div id="scenes" role="group" aria-label="Choose a scene" hidden></div></div>
+      <button id="next" class="step" aria-label="Next scene (→)" title="Next scene (→)"></button>
+    </div>
+  </div>
+</div>
+<button id="show" hidden>Show controls</button>
+<div id="tip" role="status" hidden></div>
+
+<script type="module" src="js/page.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
